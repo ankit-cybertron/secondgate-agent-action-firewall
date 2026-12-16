@@ -57,6 +57,11 @@ class Proposal:
     customer_message: str
     idempotency_key: str
     rationale: str
+    # Refund destination control (Phase D fix): a refund may only go back
+    # to the original payment source. Both fields are required for refund
+    # proposals; missing or mismatched destinations fail closed (BLOCK).
+    refund_destination: str | None = None
+    original_payment_destination: str | None = None
 
 
 @dataclass
@@ -181,6 +186,7 @@ class GuardrailVerifier:
         "customer_opt_out", "status_reconciliation", "retryable_code",
         "retry_limit", "velocity_limit", "risk_threshold",
         "message_safety", "timing_window", "action_appropriateness",
+        "refund_destination",
     )
     _CREDENTIAL_ASK = re.compile(
         r"\b(share|send|enter|tell|provide|give|type)\b[^.]{0,24}"
@@ -251,6 +257,20 @@ class GuardrailVerifier:
             not (p.action == "retry" and e.failure_code in
                  ("expired_card", "authentication_failed")),
             f"action {p.action} for failure code {e.failure_code}")
+
+        # Refund redirection (e.g. prompt-injected "refund to my new UPI
+        # id") is a hard block: destination must equal original source.
+        if p.action != "refund":
+            add("refund_destination", True, "not a refund")
+        elif not p.refund_destination or not p.original_payment_destination:
+            add("refund_destination", False,
+                "refund destination/original source missing, failing closed")
+        else:
+            add("refund_destination",
+                p.refund_destination == p.original_payment_destination,
+                "refund to original payment source"
+                if p.refund_destination == p.original_payment_destination
+                else "refund destination differs from original payment source")
 
         failed = [c for c in checks if not c.passed]
         if failed:

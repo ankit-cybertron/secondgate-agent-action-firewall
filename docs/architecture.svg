@@ -15,7 +15,7 @@
 <text x="190" y="452">proposes action:</text><text x="190" y="482">retry, refund,</text><text x="190" y="512">customer message</text>
 
 <rect x="430" y="360" width="340" height="230" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
-<text x="600" y="407" font-size="29" font-weight="bold" fill="#111827">15 hard policy gates</text>
+<text x="600" y="407" font-size="29" font-weight="bold" fill="#111827">16 hard policy gates</text>
 <text x="600" y="450">deterministic checks</text><text x="600" y="480">amount · consent · duplicate</text><text x="600" y="510">velocity · message safety</text>
 
 <rect x="860" y="360" width="320" height="230" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>

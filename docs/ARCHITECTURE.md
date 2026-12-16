@@ -4,7 +4,7 @@
 static/index.html     dashboard: scenarios, dataset arms, ablation, audit
 app/server.py         stdlib HTTP server, JSON API, input validation, lock
 app/engine.py         PaymentEvent, RecoveryAgent (proposes, cannot execute),
-                      GuardrailVerifier (15 checks, ablation switch),
+                      GuardrailVerifier (16 checks, ablation switch),
                       ModelRouter (simulated tiers), AuditTrail
                       (hash-chained, tamper-evident, JSONL export),
                       RecoveryService, seeded scenarios
