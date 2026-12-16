@@ -1,3 +1,18 @@
-data/
-.venv/
 __pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+data/
+
+# Internal planning notes, not part of the public repo
+docs/FULL_PROJECT_PLAN_2026-12-16.md
+docs/IMPLEMENTATION_PLAN_2026-12-16.md
+docs/IMPLEMENTATION_PLAN_V2_REDUCED_2026-12-16.md
+docs/CLAUDE_EVALUATION_PROMPT_2026-12-16.md
+docs/COMPETITOR_GAPS_2026-12-16.md
+docs/MODEL_BASED_PROJECT_OPTIONS_2026-12-16.md
+docs/PUBLIC_DATASET_OPTIONS_2026-12-16.md
+docs/baseline-2026-12-16.txt

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secondgate-agent-action-firewall"
+version = "0.2.0"
+description = "SecondGate: Agent Action Firewall. Hard gates, calibrated abstention and audit for payment agents."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["app"]
