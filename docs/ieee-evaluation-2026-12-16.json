@@ -1,0 +1,351 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection (Vesta via Kaggle), train_transaction + train_identity",
+  "real_data": true,
+  "synthetic": false,
+  "operating_alpha": 0.02,
+  "claim": "at most alpha of fraud transactions auto-pass (conformal Option A, calibrated on fraud scores in the calibration split; no hard gates on this dataset, population is all transactions)",
+  "data": {
+    "rows": 590540,
+    "columns_in_transaction_file": 394,
+    "fraud_count": 20663,
+    "fraud_rate": 0.03499,
+    "transaction_dt_min": 86400,
+    "transaction_dt_max": 15811131,
+    "transaction_dt_monotonic": true,
+    "identity_rows_matched": 144233,
+    "identity_match_rate": 0.2442,
+    "feature_count": 514,
+    "split_bounds": [
+      354324,
+      472432
+    ]
+  },
+  "splits": {
+    "train": {
+      "cases": 354324,
+      "fraud": 11988,
+      "fraud_rate": 0.033833,
+      "transaction_dt_min": 86400,
+      "transaction_dt_max": 8745772,
+      "amount_usd_mean": 134.32
+    },
+    "calibration": {
+      "cases": 118108,
+      "fraud": 4611,
+      "fraud_rate": 0.039041,
+      "transaction_dt_min": 8745798,
+      "transaction_dt_max": 12192842,
+      "amount_usd_mean": 134.63
+    },
+    "test": {
+      "cases": 118108,
+      "fraud": 4064,
+      "fraud_rate": 0.034409,
+      "transaction_dt_min": 12192900,
+      "transaction_dt_max": 15811131,
+      "amount_usd_mean": 137.53
+    }
+  },
+  "model": {
+    "type": "logistic regression, minibatch Adam (numpy), standardised features",
+    "epochs": 10,
+    "l2": 0.0001,
+    "history": [
+      {
+        "epoch": 1,
+        "train_log_loss": 0.1028
+      },
+      {
+        "epoch": 2,
+        "train_log_loss": 0.0958
+      },
+      {
+        "epoch": 3,
+        "train_log_loss": 0.0944
+      },
+      {
+        "epoch": 4,
+        "train_log_loss": 0.0941
+      },
+      {
+        "epoch": 5,
+        "train_log_loss": 0.0935
+      },
+      {
+        "epoch": 6,
+        "train_log_loss": 0.0935
+      },
+      {
+        "epoch": 7,
+        "train_log_loss": 0.0933
+      },
+      {
+        "epoch": 8,
+        "train_log_loss": 0.093
+      },
+      {
+        "epoch": 9,
+        "train_log_loss": 0.0935
+      },
+      {
+        "epoch": 10,
+        "train_log_loss": 0.093
+      }
+    ],
+    "top_coefficients": {
+      "C14": -1.5468,
+      "C1": 1.2284,
+      "ProductCD=R": -1.0194,
+      "ProductCD=S": 0.8274,
+      "card2_missing": 0.7707,
+      "D14_missing": -0.5171,
+      "V139": -0.4931,
+      "V209": -0.4872,
+      "C13": -0.4846,
+      "V178": 0.4648,
+      "V147": 0.4589,
+      "C3": -0.448,
+      "V149": 0.4288,
+      "C9": 0.393,
+      "C2": 0.3928
+    }
+  },
+  "calibration_split_metrics": {
+    "roc_auc": 0.8774,
+    "pr_auc_average_precision": 0.5133
+  },
+  "test_metrics": {
+    "roc_auc": 0.8518,
+    "pr_auc_average_precision": 0.4139,
+    "calibration": {
+      "ece": 0.0028,
+      "brier": 0.0255,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "count": 110706,
+          "mean_score": 0.0176,
+          "fraud_rate": 0.0178
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "count": 3839,
+          "mean_score": 0.1377,
+          "fraud_rate": 0.1292
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "count": 1147,
+          "mean_score": 0.2427,
+          "fraud_rate": 0.2101
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "count": 566,
+          "mean_score": 0.3441,
+          "fraud_rate": 0.2915
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "count": 330,
+          "mean_score": 0.4473,
+          "fraud_rate": 0.3455
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "count": 249,
+          "mean_score": 0.5472,
+          "fraud_rate": 0.4378
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "count": 199,
+          "mean_score": 0.6488,
+          "fraud_rate": 0.598
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "count": 173,
+          "mean_score": 0.7524,
+          "fraud_rate": 0.6474
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "count": 200,
+          "mean_score": 0.8529,
+          "fraud_rate": 0.615
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "count": 699,
+          "mean_score": 0.9771,
+          "fraud_rate": 0.8755
+        }
+      ]
+    }
+  },
+  "alphas_test": {
+    "0.01": {
+      "threshold": 0.00358,
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 14412,
+      "automation_rate": 0.122,
+      "escalate": 102997,
+      "block": 699,
+      "fraud_passed": 81,
+      "fraud_pass_rate": 0.0199,
+      "precision_flagged": 0.0384,
+      "recall_flagged": 0.9801,
+      "false_positives": 99713,
+      "false_positive_rate_safe": 0.8743,
+      "fp_review_cost_inr_assumed": 4985650,
+      "safe_flagged_amount_usd": 14420924.42,
+      "fraud_passed_amount_usd": 6500.52
+    },
+    "0.02": {
+      "threshold": 0.005073,
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 24769,
+      "automation_rate": 0.2097,
+      "escalate": 92640,
+      "block": 699,
+      "fraud_passed": 120,
+      "fraud_pass_rate": 0.0295,
+      "precision_flagged": 0.0423,
+      "recall_flagged": 0.9705,
+      "false_positives": 89395,
+      "false_positive_rate_safe": 0.7839,
+      "fp_review_cost_inr_assumed": 4469750,
+      "safe_flagged_amount_usd": 13459461.05,
+      "fraud_passed_amount_usd": 10121.63
+    },
+    "0.05": {
+      "threshold": 0.008491,
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 44321,
+      "automation_rate": 0.3753,
+      "escalate": 73088,
+      "block": 699,
+      "fraud_passed": 256,
+      "fraud_pass_rate": 0.063,
+      "precision_flagged": 0.0516,
+      "recall_flagged": 0.937,
+      "false_positives": 69979,
+      "false_positive_rate_safe": 0.6136,
+      "fp_review_cost_inr_assumed": 3498950,
+      "safe_flagged_amount_usd": 11327523.09,
+      "fraud_passed_amount_usd": 27105.59
+    }
+  },
+  "baselines_test": {
+    "pass_all": {
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 118108,
+      "automation_rate": 1.0,
+      "escalate": 0,
+      "block": 0,
+      "fraud_passed": 4064,
+      "fraud_pass_rate": 1.0,
+      "precision_flagged": null,
+      "recall_flagged": 0.0,
+      "false_positives": 0,
+      "false_positive_rate_safe": 0.0,
+      "fp_review_cost_inr_assumed": 0,
+      "safe_flagged_amount_usd": 0.0,
+      "fraud_passed_amount_usd": 609934.34
+    },
+    "fixed_threshold_0.5": {
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 116588,
+      "automation_rate": 0.9871,
+      "escalate": 821,
+      "block": 699,
+      "fraud_passed": 2989,
+      "fraud_pass_rate": 0.7355,
+      "precision_flagged": 0.7072,
+      "recall_flagged": 0.2645,
+      "false_positives": 445,
+      "false_positive_rate_safe": 0.0039,
+      "fp_review_cost_inr_assumed": 22250,
+      "safe_flagged_amount_usd": 66549.6,
+      "fraud_passed_amount_usd": 504623.69
+    },
+    "calibrated_alpha_0.02": {
+      "threshold": 0.005073,
+      "cases": 118108,
+      "fraud": 4064,
+      "safe": 114044,
+      "auto_pass": 24769,
+      "automation_rate": 0.2097,
+      "escalate": 92640,
+      "block": 699,
+      "fraud_passed": 120,
+      "fraud_pass_rate": 0.0295,
+      "precision_flagged": 0.0423,
+      "recall_flagged": 0.9705,
+      "false_positives": 89395,
+      "false_positive_rate_safe": 0.7839,
+      "fp_review_cost_inr_assumed": 4469750,
+      "safe_flagged_amount_usd": 13459461.05,
+      "fraud_passed_amount_usd": 10121.63
+    }
+  },
+  "assumptions": {
+    "review_cost_inr_per_flagged_safe": 50,
+    "amount_currency": "USD (dataset); review cost is an INR assumption, not converted",
+    "flagged": "decision != PASS (ESCALATE or BLOCK, block at score >= 0.90)"
+  },
+  "runtime_seconds": {
+    "load_and_features": 52.3,
+    "train": 5.3,
+    "total": 58.6
+  },
+  "limitations": [
+    "Fraud labels are delayed and biased by the provider's prior blocking decisions; transactions blocked upstream never appear with outcomes.",
+    "Vesta e-commerce card transactions, not UPI, mandates, or AI-agent actions; this validates risk scoring and abstention on real transactions only.",
+    "Many features are masked/anonymised (V1-V339, card/address codes); coefficients are not interpretable as real-world drivers.",
+    "Kaggle competition rules restrict redistribution; data is not committed and results must be reproduced from a joined account's download.",
+    "Conformal bound assumes calibration and test fraud scores are exchangeable; time-ordered split means drift can break it, which the test numbers show.",
+    "Logistic regression is a deliberately simple model; gradient boosting scores higher on this benchmark, at the cost of interpretability."
+  ]
+}
