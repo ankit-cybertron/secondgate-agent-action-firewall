@@ -76,9 +76,25 @@ payment link; BLOCK/ESCALATE create nothing. Keys only from
 `RAZORPAY_TEST_KEY_ID` / `RAZORPAY_TEST_KEY_SECRET` environment
 variables; live keys (`rzp_live_...`) refused; secrets never logged or
 returned. Without keys it dry-runs and prints the exact payload that
-would be sent (verified 16 Dec 2026, no network call, no keys used).
-To run for real: log in at razorpay.com, stay in Test Mode, Settings
--> API Keys -> Generate Test Key, then
+would be sent (no network call, no keys used).
+
+Verified live in Razorpay **test mode** on 16 Dec 2026, run by Ankit
+from a private Kaggle notebook with the test keys held in Kaggle
+Secrets (never in the notebook code or this repo):
+
+```json
+{
+  "created": true,
+  "dry_run": false,
+  "http_status": 200,
+  "payment_link_id": "plink_UCglNoYyeqpQwO",
+  "short_url": "https://rzp.io/rzp/kVxeZ2JT"
+}
+```
+
+Test mode only; no real money moved. To reproduce: log in at
+razorpay.com, stay in Test Mode, Settings -> API Keys -> Generate
+Test Key, then
 `RAZORPAY_TEST_KEY_ID=rzp_test_... RAZORPAY_TEST_KEY_SECRET=... python3 -m app.razorpay_testmode`.
 Tests mock HTTP; no real network call in the test suite.
 

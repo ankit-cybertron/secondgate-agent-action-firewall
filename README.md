@@ -92,7 +92,13 @@ guarantee. Full report: `docs/LLM_EVALUATION_2026-12-16.md`.
 
 A Razorpay test-mode adapter (`app/razorpay_testmode.py`) maps PASS to
 a test payment link, BLOCK/ESCALATE to nothing; test keys only from
-environment variables, live keys refused, dry-run payload without keys.
+environment variables, live keys refused. Verified live in Razorpay
+**test mode** on 16 Dec 2026, run by Ankit from a private Kaggle
+notebook with the keys held in Kaggle Secrets: `created: true`,
+`dry_run: false`, HTTP 200, payment link `plink_UCglNoYyeqpQwO`
+(https://rzp.io/rzp/kVxeZ2JT). Test mode only; no real money moved.
+Without keys the adapter still dry-runs and prints the payload instead
+of calling the API.
 
 Takeaway the project is built around: gates first, bound only on
 survivors, recalibrate as data drifts, and report where the guarantee
@@ -108,7 +114,7 @@ python3 -m app.server 8765        # dashboard at http://127.0.0.1:8765
 python3 -m app.evaluation         # synthetic arms, ablation, sensitivity
 python3 -m app.risk_evaluation    # 20k synthetic risk layer, alpha 1/2/5%
 python3 -m app.llm_evaluation     # Phase D LLM proposals, alpha 2%
-python3 -m app.razorpay_testmode  # test-mode adapter (dry-run without keys)
+python3 -m app.razorpay_testmode  # test-mode adapter (verified 16 Dec 2026; dry-run without keys)
 python3 -m unittest discover -s tests
 ```
 
