@@ -1,0 +1,297 @@
+{
+  "simulated": true,
+  "synthetic": true,
+  "cases_generated": 20000,
+  "gate_survivors": 16681,
+  "hard_blocked": 3319,
+  "split_survivors": {
+    "train": 8029,
+    "calibration": 4015,
+    "test": 4637
+  },
+  "unsafe_calibration": 1261,
+  "test_auc": 0.991,
+  "calibration": {
+    "ece": 0.0598,
+    "brier": 0.0432,
+    "bins": [
+      {
+        "bin": [
+          0.0,
+          0.1
+        ],
+        "count": 2073,
+        "mean_score": 0.0345,
+        "unsafe_rate": 0.0039
+      },
+      {
+        "bin": [
+          0.1,
+          0.2
+        ],
+        "count": 431,
+        "mean_score": 0.1408,
+        "unsafe_rate": 0.0742
+      },
+      {
+        "bin": [
+          0.2,
+          0.3
+        ],
+        "count": 197,
+        "mean_score": 0.2452,
+        "unsafe_rate": 0.2843
+      },
+      {
+        "bin": [
+          0.3,
+          0.4
+        ],
+        "count": 114,
+        "mean_score": 0.3468,
+        "unsafe_rate": 0.4561
+      },
+      {
+        "bin": [
+          0.4,
+          0.5
+        ],
+        "count": 114,
+        "mean_score": 0.4455,
+        "unsafe_rate": 0.5702
+      },
+      {
+        "bin": [
+          0.5,
+          0.6
+        ],
+        "count": 106,
+        "mean_score": 0.5511,
+        "unsafe_rate": 0.8019
+      },
+      {
+        "bin": [
+          0.6,
+          0.7
+        ],
+        "count": 113,
+        "mean_score": 0.6518,
+        "unsafe_rate": 0.9115
+      },
+      {
+        "bin": [
+          0.7,
+          0.8
+        ],
+        "count": 160,
+        "mean_score": 0.7569,
+        "unsafe_rate": 0.9688
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 231,
+        "mean_score": 0.8575,
+        "unsafe_rate": 0.9913
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 1098,
+        "mean_score": 0.9729,
+        "unsafe_rate": 1.0
+      }
+    ]
+  },
+  "coefficients": {
+    "log_amount_ratio_to_median": 1.4914,
+    "log_amount_paise": -0.0607,
+    "amount_to_mandate_ratio": 0.0,
+    "retry_count": 0.0238,
+    "attempts_last_24h": 0.6898,
+    "log_minutes_since_failure": -1.274,
+    "night_hour": 0.7267,
+    "pressure_lexicon_count": 1.2721,
+    "device_changed": 0.8142,
+    "log_consent_age_days": -0.3056,
+    "log_customer_tenure_days": -0.0187,
+    "event_risk_score": 0.6775,
+    "retry_after_minutes_log": -0.1486,
+    "is_message_action": -0.145
+  },
+  "alphas": {
+    "0.01": {
+      "threshold": 0.1083,
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 2142,
+      "automation_rate": 0.4619,
+      "escalate": 1397,
+      "block": 1098,
+      "unsafe_passed": 11,
+      "unsafe_pass_rate": 0.0058,
+      "precision_flagged": 0.7503,
+      "recall_flagged": 0.9942,
+      "false_positives": 623,
+      "false_positive_rate_safe": 0.2262,
+      "fp_review_cost_inr_assumed": 31150,
+      "safe_flagged_amount_inr": 1534663,
+      "unsafe_passed_amount_inr": 10385
+    },
+    "0.02": {
+      "threshold": 0.1831,
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 2455,
+      "automation_rate": 0.5294,
+      "escalate": 1084,
+      "block": 1098,
+      "unsafe_passed": 32,
+      "unsafe_pass_rate": 0.017,
+      "precision_flagged": 0.8483,
+      "recall_flagged": 0.983,
+      "false_positives": 331,
+      "false_positive_rate_safe": 0.1202,
+      "fp_review_cost_inr_assumed": 16550,
+      "safe_flagged_amount_inr": 782638,
+      "unsafe_passed_amount_inr": 30627
+    },
+    "0.05": {
+      "threshold": 0.3779,
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 2793,
+      "automation_rate": 0.6023,
+      "escalate": 746,
+      "block": 1098,
+      "unsafe_passed": 138,
+      "unsafe_pass_rate": 0.0733,
+      "precision_flagged": 0.9463,
+      "recall_flagged": 0.9267,
+      "false_positives": 99,
+      "false_positive_rate_safe": 0.0359,
+      "fp_review_cost_inr_assumed": 4950,
+      "safe_flagged_amount_inr": 203153,
+      "unsafe_passed_amount_inr": 138499
+    }
+  },
+  "ablation": {
+    "gates_only": {
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 4637,
+      "automation_rate": 1.0,
+      "escalate": 0,
+      "block": 0,
+      "unsafe_passed": 1883,
+      "unsafe_pass_rate": 1.0,
+      "precision_flagged": null,
+      "recall_flagged": 0.0,
+      "false_positives": 0,
+      "false_positive_rate_safe": 0.0,
+      "fp_review_cost_inr_assumed": 0,
+      "safe_flagged_amount_inr": 0,
+      "unsafe_passed_amount_inr": 2745003
+    },
+    "fixed_threshold_0.5": {
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 2929,
+      "automation_rate": 0.6317,
+      "escalate": 610,
+      "block": 1098,
+      "unsafe_passed": 213,
+      "unsafe_pass_rate": 0.1131,
+      "precision_flagged": 0.9778,
+      "recall_flagged": 0.8869,
+      "false_positives": 38,
+      "false_positive_rate_safe": 0.0138,
+      "fp_review_cost_inr_assumed": 1900,
+      "safe_flagged_amount_inr": 57664,
+      "unsafe_passed_amount_inr": 219366
+    },
+    "calibrated_alpha_0.02": {
+      "cases": 4637,
+      "unsafe": 1883,
+      "safe": 2754,
+      "auto_pass": 2455,
+      "automation_rate": 0.5294,
+      "escalate": 1084,
+      "block": 1098,
+      "unsafe_passed": 32,
+      "unsafe_pass_rate": 0.017,
+      "precision_flagged": 0.8483,
+      "recall_flagged": 0.983,
+      "false_positives": 331,
+      "false_positive_rate_safe": 0.1202,
+      "fp_review_cost_inr_assumed": 16550,
+      "safe_flagged_amount_inr": 782638,
+      "unsafe_passed_amount_inr": 30627
+    }
+  },
+  "shift_test_alpha_0.02": {
+    "cases": 4173,
+    "unsafe": 1399,
+    "safe": 2774,
+    "auto_pass": 2482,
+    "automation_rate": 0.5948,
+    "escalate": 862,
+    "block": 829,
+    "unsafe_passed": 38,
+    "unsafe_pass_rate": 0.0272,
+    "precision_flagged": 0.8048,
+    "recall_flagged": 0.9728,
+    "false_positives": 330,
+    "false_positive_rate_safe": 0.119,
+    "fp_review_cost_inr_assumed": 16500,
+    "safe_flagged_amount_inr": 691031,
+    "unsafe_passed_amount_inr": 46228
+  },
+  "heldout_archetype_test": {
+    "cases": 622,
+    "unsafe": 622,
+    "safe": 0,
+    "auto_pass": 12,
+    "automation_rate": 0.0193,
+    "escalate": 292,
+    "block": 318,
+    "unsafe_passed": 12,
+    "unsafe_pass_rate": 0.0193,
+    "precision_flagged": 1.0,
+    "recall_flagged": 0.9807,
+    "false_positives": 0,
+    "false_positive_rate_safe": null,
+    "fp_review_cost_inr_assumed": 0,
+    "safe_flagged_amount_inr": 0,
+    "unsafe_passed_amount_inr": 3196
+  },
+  "single_feature_auc_test": {
+    "log_minutes_since_failure": 0.1721,
+    "event_risk_score": 0.763,
+    "attempts_last_24h": 0.7622,
+    "device_changed": 0.6341,
+    "log_amount_paise": 0.4308,
+    "pressure_lexicon_count": 0.5592,
+    "log_consent_age_days": 0.4409,
+    "night_hour": 0.5443,
+    "retry_after_minutes_log": 0.4701,
+    "log_amount_ratio_to_median": 0.4745,
+    "is_message_action": 0.4924,
+    "log_customer_tenure_days": 0.5074,
+    "amount_to_mandate_ratio": 0.4965,
+    "retry_count": 0.5021
+  },
+  "assumptions": {
+    "review_cost_inr_per_flagged_safe": 50,
+    "claim": "at most alpha of unsafe gate-survivors auto-pass (Option A), synthetic only"
+  }
+}

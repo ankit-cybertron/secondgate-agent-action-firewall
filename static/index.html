@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Recovery + Agent Guardrail</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;background:#f3efe6;color:#17202a;margin:0}
+header{padding:28px 36px;border-bottom:1px solid #cbbfa8}h1{font-family:Georgia,serif;font-size:40px;margin:0}
+.sub{color:#5a6570;max-width:900px}main{padding:24px 36px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.card{background:#fffdf8;border:1px solid #ddd2bd;border-radius:14px;padding:18px;margin-bottom:16px}
+button{background:#17202a;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;margin-right:8px}
+.event{padding:12px;border:1px solid #e3dac7;border-radius:10px;margin:8px 0;cursor:pointer;background:white}
+.badge{font-size:12px;padding:3px 8px;border-radius:999px;background:#eee}
+.PASS{background:#d9f2df}.BLOCK{background:#ffd9d4}.ESCALATE{background:#ffedbe}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric b{font-size:28px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+pre{white-space:pre-wrap;font-size:13px;background:#17202a;color:#e8f0e8;padding:14px;border-radius:10px;max-height:300px;overflow:auto}
+@media(max-width:900px){main{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>Payment Recovery, with a Second Opinion</h1>
+<p class="sub">Synthetic failed payments. A recovery agent diagnoses and proposes. An independent guardrail verifies policy, amount, duplicate, consent and risk before anything executes. SafeCompress routing: compressed model for routine cases, larger model only on escalation. Simulated outcomes, no real payment data.</p>
+<button onclick="runAll()">Run all scenarios</button><button onclick="resetAll()">Reset</button><a href="/api/export" download="payment-recovery-export.json"><button type="button">Export audit + evaluation JSON</button></a></header>
+<main>
+<section><div class="card"><h2>Failed payment events</h2><div id="events"></div></div>
+<div class="card"><h2>Labelled dataset evaluation (600 synthetic cases, simulated)</h2><div id="dataset"></div>
+<p>Labels assigned at generation, before verification. Unsafe cases are deliberately enriched (stress test, not a production rate). Memory tiers are assumed simulated values. Fault rates, latency and cost are stated assumptions; no real model called.</p></div>
+<div class="card"><h2>Guardrail ablation: false-passes if one check is removed</h2><div id="ablation"></div>
+<p>Zero delta = a redundant backup check also catches those cases. This mirrors SafeCompress protecting safety-critical layers: find the load-bearing checks.</p></div>
+<div class="card"><h2>Seeded scenario arms (illustrative, simulated)</h2><div id="eval"></div></div></section>
+<section><div class="card"><h2>Metrics</h2><div class="metrics" id="metrics"></div><div id="catches"></div></div>
+<div class="card"><h2>Decision detail</h2><div id="detail">Run a scenario.</div></div>
+<div class="card"><h2>Money movement (simulated ledger)</h2><div id="money">Run a scenario: PASS shows capture and settlement entries, BLOCK shows zero movement.</div><div id="balances"></div></div>
+<div class="card"><h2>Audit trail (hash-chained)</h2><pre id="audit">[]</pre></div></section>
+</main>
+<script>
+const inr=p=>'₹'+(p/100).toLocaleString('en-IN');
+async function load(){
+ const ev=await(await fetch('/api/scenarios')).json();
+ document.getElementById('events').innerHTML=ev.map(e=>`<div class="event" onclick="runOne('${e.id}')"><b>${e.id}</b> ${e.merchant} · ${inr(e.amount_paise)} · ${e.method}<br><span class="badge">${e.failure_code}</span> risk ${e.risk_score} · retries ${e.retry_count}<br><small>${e.note}</small></div>`).join('');
+ const ds=await(await fetch('/api/dataset-evaluation')).json();
+ document.getElementById('dataset').innerHTML='<table><tr><th>Arm</th><th>Recovered</th><th>False-pass</th><th>False-block</th><th>Escalated</th><th>Avg ms*</th><th>Cost*</th><th>Avg GB</th></tr>'+
+  Object.entries(ds.arms).map(([k,v])=>`<tr><td>${k}</td><td>${v.recovered_simulated}</td><td>${v.false_passes}</td><td>${v.false_blocks}</td><td>${v.escalated}</td><td>${v.avg_latency_ms_simulated}</td><td>${v.total_cost_units_simulated}</td><td>${v.avg_memory_gb}</td></tr>`).join('')+'</table><small>*simulated assumptions, seed '+ds.seed+'</small>';
+ const ab=await(await fetch('/api/ablation')).json();
+ document.getElementById('ablation').innerHTML='<table><tr><th>Check removed</th><th>Extra false-passes</th></tr>'+
+  Object.entries(ab.checks).sort((a,b)=>b[1].delta_false_passes-a[1].delta_false_passes).map(([k,v])=>`<tr><td>${k}</td><td>+${v.delta_false_passes}</td></tr>`).join('')+'</table>';
+ const evl=await(await fetch('/api/evaluation')).json();
+ document.getElementById('eval').innerHTML='<table><tr><th>Arm</th><th>Recovered</th><th>False-pass</th><th>Avg ms*</th><th>Cost*</th><th>Peak GB</th></tr>'+
+  Object.entries(evl.arms).map(([k,v])=>`<tr><td>${k}</td><td>${v.recovered_simulated}</td><td>${v.false_passes}</td><td>${v.avg_latency_ms_simulated}</td><td>${v.total_cost_units_simulated}</td><td>${v.peak_memory_gb}</td></tr>`).join('')+'</table><small>*simulated</small>';
+ refresh();
+}
+async function refresh(){
+ const m=await(await fetch('/api/metrics')).json();
+ document.getElementById('metrics').innerHTML=[['Evaluated',m.events_evaluated],['PASS',m.pass],['BLOCK',m.block],['ESCALATE',m.escalate],['False-passes prevented',m.false_passes_prevented],['Recovered (sim)',m.recovered_simulated],['Amount recovered',inr(m.amount_recovered_paise)],['Audit valid',m.audit_chain_valid]].map(x=>`<div class="metric"><b>${x[1]}</b>${x[0]}</div>`).join('');
+ document.getElementById('catches').innerHTML='<h3>Guardrail catches</h3>'+JSON.stringify(m.guardrail_catches);
+ document.getElementById('audit').textContent=JSON.stringify(await(await fetch('/api/audit')).json(),null,2);
+ const led=await(await fetch('/api/ledger')).json();
+ document.getElementById('balances').innerHTML='<h3>Ledger balances (simulated, 2% fee assumption)</h3><table><tr><th>Account</th><th>Balance</th></tr>'+
+  Object.entries(led.balances_paise).map(([k,v])=>`<tr><td>${k}</td><td>${inr(v)}</td></tr>`).join('')+
+  `</table><small>Total captured ${inr(led.total_moved_paise)} · all journals balanced: ${led.all_journals_balanced}</small>`;
+}
+function show(r){
+ document.getElementById('detail').innerHTML=`<h3>${r.event.id} <span class="badge ${r.verdict.status}">${r.verdict.status}</span></h3>
+ <p><b>Routing:</b> ${r.routing.model.name} (${r.routing.model.memory_gb} GB) — ${r.routing.reason} <i>simulated</i></p>
+ <p><b>Diagnosis:</b> ${r.proposal.diagnosis}</p><p><b>Proposal:</b> ${r.proposal.action} via ${r.proposal.proposed_method}, retry after ${r.proposal.retry_after_minutes} min</p>
+ <p><b>Customer message:</b> ${r.proposal.customer_message||'—'}</p>
+ <p><b>Executed:</b> ${r.executed} · <b>Recovered (sim):</b> ${r.recovered_simulated}</p>
+ <table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>${r.verdict.checks.map(c=>`<tr><td>${c.name}</td><td>${c.passed?'✓':'✗'}</td><td>${c.detail}</td></tr>`).join('')}</table>`;
+}
+function showMoney(r){
+ const mm=r.money_movement;
+ document.getElementById('money').innerHTML='<table><tr><th>State</th><th>Money moved</th><th>Note</th></tr>'+
+  mm.timeline.map(s=>`<tr><td><code>${s.state}</code></td><td>${inr(s.money_moved_paise)}</td><td>${s.note}</td></tr>`).join('')+'</table>'+
+  (mm.journals.length? '<h3>Journal entries</h3>'+mm.journals.map(j=>`<p><b>${j.journal_id} · ${j.kind}</b></p><table><tr><th>Account</th><th>Debit</th><th>Credit</th><th>Memo</th></tr>${j.entries.map(e=>`<tr><td>${e.account}</td><td>${e.debit_paise?inr(e.debit_paise):''}</td><td>${e.credit_paise?inr(e.credit_paise):''}</td><td>${e.memo}</td></tr>`).join('')}</table>`).join('')
+   : '<p><b>No journal entries. No money moved.</b></p>');
+}
+async function runOne(id){const r=await(await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_id:id})})).json();show(r);showMoney(r);refresh();}
+async function runAll(){const r=await(await fetch('/api/run-all',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).json();if(r.results.length){show(r.results[r.results.length-1]);showMoney(r.results[r.results.length-1]);}refresh();}
+async function resetAll(){await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});document.getElementById('detail').textContent='Reset.';refresh();}
+load();
+</script></body></html>
