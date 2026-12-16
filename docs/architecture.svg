@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1800" height="1120" fill="#f8fafc"/>
+<text x="900" y="72" text-anchor="middle" font-size="42" font-weight="bold" fill="#111827">SecondGate: Agent Action Firewall</text>
+<text x="900" y="116" text-anchor="middle" font-size="24" fill="#475569">Hard gates first · model scores survivors only · calibrated abstention under a measured risk budget</text>
+<g font-size="23" fill="#374151" text-anchor="middle">
+<rect x="60" y="150" width="430" height="130" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+<text x="275" y="198" font-size="27" font-weight="bold" fill="#111827">Mandate / consent state</text>
+<text x="275" y="232">consent, limits, opt-out,</text><text x="275" y="261">reconciliation status</text>
+<rect x="1310" y="150" width="430" height="130" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+<text x="1525" y="198" font-size="27" font-weight="bold" fill="#111827">Transaction features</text>
+<text x="1525" y="232">amount, velocity, history,</text><text x="1525" y="261">message, timing</text>
+
+<rect x="40" y="360" width="300" height="230" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<text x="190" y="408" font-size="30" font-weight="bold" fill="#111827">AI agent</text>
+<text x="190" y="452">proposes action:</text><text x="190" y="482">retry, refund,</text><text x="190" y="512">customer message</text>
+
+<rect x="430" y="360" width="340" height="230" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+<text x="600" y="407" font-size="29" font-weight="bold" fill="#111827">15 hard policy gates</text>
+<text x="600" y="450">deterministic checks</text><text x="600" y="480">amount · consent · duplicate</text><text x="600" y="510">velocity · message safety</text>
+
+<rect x="860" y="360" width="320" height="230" rx="18" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>
+<text x="1020" y="408" font-size="30" font-weight="bold" fill="#111827">Risk model</text>
+<text x="1020" y="452">logistic regression /</text><text x="1020" y="482">LightGBM</text><text x="1020" y="512">survivors only</text>
+
+<rect x="1270" y="360" width="480" height="230" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+<text x="1510" y="407" font-size="29" font-weight="bold" fill="#111827">Conformal abstention α=2%</text>
+<text x="1510" y="450">auto-pass only below calibrated</text><text x="1510" y="480">threshold; above it, escalate</text><text x="1510" y="510">missing / NaN score → escalate</text>
+
+<rect x="430" y="680" width="340" height="120" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+<text x="600" y="728" font-size="30" font-weight="bold" fill="#111827">BLOCK</text>
+<text x="600" y="762">zero money moved</text>
+
+<rect x="1270" y="680" width="480" height="120" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+<text x="1510" y="727" font-size="29" font-weight="bold" fill="#111827">ESCALATE → human review</text>
+<text x="1510" y="762">zero money moved while held</text>
+
+<rect x="40" y="880" width="820" height="170" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<text x="450" y="927" font-size="29" font-weight="bold" fill="#111827">PASS → simulated ledger</text>
+<text x="450" y="970">double-entry capture + settlement, integer paise,</text>
+<text x="450" y="1000">balanced journals; webhook-style timeline</text>
+
+<rect x="940" y="880" width="820" height="170" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+<text x="1350" y="927" font-size="29" font-weight="bold" fill="#111827">Hash-chained audit trail</text>
+<text x="1350" y="970">append-only, full SHA-256, tamper-evident</text>
+<text x="1350" y="1000">every verdict logged, including blocks</text>
+</g>
+<g stroke="#475569" stroke-width="4" fill="none" marker-end="url(#a)">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+<path d="M340 475 H430"/><path d="M770 475 H860"/><path d="M1180 475 H1270"/>
+<path d="M275 280 L560 360"/><path d="M1525 280 L1020 360"/>
+<path d="M860 965 H940"/>
+</g>
+<path d="M600 590 V680" stroke="#dc2626" stroke-width="4"/>
+<path d="M1510 590 V680" stroke="#d97706" stroke-width="4"/>
+<path d="M1745 590 V845 H450 V880" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="920" y="838" text-anchor="middle" font-size="22" font-weight="bold" fill="#059669">PASS</text>
+<rect x="40" y="1070" width="1720" height="35" rx="10" fill="#111827"/>
+<text x="900" y="1094" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">Evaluation: synthetic agent proposals (20,000 cases) + IEEE-CIS real transactions (590,540) · precision / recall / false-positive cost reported</text>
+</svg>
